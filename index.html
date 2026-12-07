@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Samina Bot • Đại Hải Trình RPG & Giải Trí (Prefix: S)</title>
-    <img src="./https://raw.githubusercontent.com/dkokai047-ops/samina-legal/1d01066164b871b4ed823390a8773f20df4d9a44/lvhd.png" alt="Samina" />
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
@@ -1240,7 +1240,7 @@
     <header class="topbar">
         <div class="container topbar-inner">
             <a href="#top" class="brand-wrap">
-                <canvas data-samina-avt width="84" height="84" aria-label="Avatar Samina" class="avatar-circle-sm"></canvas>
+                <img src="./https://raw.githubusercontent.com/dkokai047-ops/samina-legal/1d01066164b871b4ed823390a8773f20df4d9a44/lvhd.png" alt="Avatar Samina Footer" class="avatar-circle-sm" style="object-fit: cover;" />
                 <span>Samina</span>
                 <span class="prefix-badge">Prefix S</span>
             </a>
@@ -1319,7 +1319,7 @@
                 <aside class="profile-showcase" aria-label="Hồ sơ Samina">
                     <div class="profile-top-row">
                         <div class="hero-avatar-ring">
-                            <canvas data-samina-avt width="168" height="168" aria-label="Chân dung Samina" class="hero-avatar-canvas"></canvas>
+                            <img src="./https://raw.githubusercontent.com/dkokai047-ops/samina-legal/1d01066164b871b4ed823390a8773f20df4d9a44/lvhd.png" alt="Avatar Samina Footer" class="avatar-circle-sm" style="object-fit: cover;" />
                         </div>
                         <div>
                             <div class="online-pill">
@@ -1632,7 +1632,7 @@
             <div class="footer-cols">
                 <div>
                     <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
-                        <canvas data-samina-avt width="80" height="80" aria-label="Avatar Samina Footer" class="avatar-circle-sm"></canvas>
+                        <img src="./https://raw.githubusercontent.com/dkokai047-ops/samina-legal/1d01066164b871b4ed823390a8773f20df4d9a44/lvhd.png" alt="Avatar Samina Footer" class="avatar-circle-sm" style="object-fit: cover;" />
                         <div>
                             <div style="font-weight:800;font-size:1rem;color:var(--text-main);">Samina Bot</div>
                             <div style="font-size:0.78rem;color:var(--text-muted);">Prefix <strong>S</strong> • Đại Hải Trình RPG</div>
@@ -1697,200 +1697,9 @@
         (function () {
             "use strict";
 
-            /* =================================================================
-               1. HÀM VẼ AVATAR SAMINA BẰNG CANVAS 2D (DÙNG CHUNG TOÀN TRANG)
-               Theo ảnh 1000026683.jpg: tóc tím dài uốn lượn, 2 vệt sáng xanh
-               ngọc neon trên tóc, mắt vàng cam ấm áp nhìn nhẹ nhàng, cánh tay
-               tựa lên mặt phẳng sáng, vịt cao su vàng nhỏ và bàn tay đưa tới.
-               ================================================================= */
-            function paintSaminaAvatar(canvas) {
-                if (!canvas || typeof canvas.getContext !== "function") return;
-                const ctx = canvas.getContext("2d");
-                if (!ctx) return;
-
-                const w = canvas.width || 120;
-                const h = canvas.height || 120;
-
-                ctx.save();
-                ctx.clearRect(0, 0, w, h);
-
-                // Nền căn phòng sáng ấm với ánh chiếu từ trên
-                const bgGrad = ctx.createRadialGradient(
-                    w * 0.44, h * 0.22, w * 0.04,
-                    w * 0.50, h * 0.50, w * 0.74
-                );
-                bgGrad.addColorStop(0, "#faf4ea");
-                bgGrad.addColorStop(0.55, "#d2bed6");
-                bgGrad.addColorStop(1, "#4a3369");
-                ctx.fillStyle = bgGrad;
-                ctx.fillRect(0, 0, w, h);
-
-                // Đường chia gạch/tường nhạt
-                ctx.strokeStyle = "rgba(68, 48, 94, 0.2)";
-                ctx.lineWidth = Math.max(1, w * 0.011);
-                ctx.beginPath();
-                ctx.moveTo(w * 0.30, 0);
-                ctx.lineTo(w * 0.30, h * 0.74);
-                ctx.moveTo(w * 0.70, 0);
-                ctx.lineTo(w * 0.70, h * 0.74);
-                ctx.moveTo(0, h * 0.38);
-                ctx.lineTo(w, h * 0.38);
-                ctx.stroke();
-
-                // Thành / mặt phẳng sáng phía dưới và cánh tay
-                ctx.fillStyle = "#efe6da";
-                ctx.fillRect(0, h * 0.72, w, h * 0.28);
-
-                ctx.fillStyle = "#f5c4ae";
-                ctx.beginPath();
-                ctx.ellipse(w * 0.48, h * 0.72, w * 0.47, h * 0.09, -0.04, 0, Math.PI * 2);
-                ctx.fill();
-
-                // Tóc tím dài phía sau
-                ctx.fillStyle = "#48237c";
-                ctx.beginPath();
-                ctx.ellipse(w * 0.47, h * 0.47, w * 0.36, h * 0.31, -0.18, 0, Math.PI * 2);
-                ctx.fill();
-
-                ctx.beginPath();
-                ctx.moveTo(w * 0.21, h * 0.45);
-                ctx.quadraticCurveTo(w * 0.11, h * 0.70, w * 0.19, h * 0.92);
-                ctx.lineTo(w * 0.31, h * 0.92);
-                ctx.quadraticCurveTo(w * 0.27, h * 0.68, w * 0.33, h * 0.52);
-                ctx.closePath();
-                ctx.fill();
-
-                // Khuôn mặt nghiêng ấm áp
-                ctx.fillStyle = "#f9d0bc";
-                ctx.beginPath();
-                ctx.ellipse(w * 0.50, h * 0.47, w * 0.23, h * 0.20, -0.24, 0, Math.PI * 2);
-                ctx.fill();
-
-                // Má ửng hồng dịu
-                ctx.fillStyle = "rgba(244, 114, 142, 0.26)";
-                ctx.beginPath();
-                ctx.ellipse(w * 0.39, h * 0.53, w * 0.055, h * 0.032, -0.22, 0, Math.PI * 2);
-                ctx.ellipse(w * 0.60, h * 0.45, w * 0.05, h * 0.03, -0.22, 0, Math.PI * 2);
-                ctx.fill();
-
-                // Đôi mắt vàng cam ấm áp nhìn nhẹ nhàng
-                function drawAmberEye(cx, cy, rx, ry, angle) {
-                    ctx.save();
-                    ctx.translate(cx, cy);
-                    ctx.rotate(angle);
-
-                    const eyeGrad = ctx.createLinearGradient(0, -ry, 0, ry);
-                    eyeGrad.addColorStop(0, "#fde047");
-                    eyeGrad.addColorStop(0.55, "#f59e0b");
-                    eyeGrad.addColorStop(1, "#c2410c");
-                    ctx.fillStyle = eyeGrad;
-                    ctx.beginPath();
-                    ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
-                    ctx.fill();
-
-                    ctx.fillStyle = "#5c2209";
-                    ctx.beginPath();
-                    ctx.ellipse(rx * 0.14, 0, rx * 0.39, ry * 0.65, 0, 0, Math.PI * 2);
-                    ctx.fill();
-
-                    ctx.fillStyle = "#fffbeb";
-                    ctx.beginPath();
-                    ctx.arc(-rx * 0.22, -ry * 0.22, Math.max(1.2, rx * 0.22), 0, Math.PI * 2);
-                    ctx.fill();
-
-                    ctx.strokeStyle = "#351754";
-                    ctx.lineWidth = Math.max(1.3, w * 0.02);
-                    ctx.beginPath();
-                    ctx.ellipse(0, 0, rx, ry, 0, 0.12, Math.PI - 0.12);
-                    ctx.stroke();
-
-                    ctx.restore();
-                }
-
-                drawAmberEye(w * 0.41, h * 0.47, w * 0.062, h * 0.042, -0.26);
-                drawAmberEye(w * 0.58, h * 0.40, w * 0.056, h * 0.038, -0.20);
-
-                // Nụ cười nhẹ
-                ctx.strokeStyle = "#8b3dff";
-                ctx.lineWidth = Math.max(1.2, w * 0.016);
-                ctx.lineCap = "round";
-                ctx.beginPath();
-                ctx.arc(w * 0.51, h * 0.54, w * 0.042, 0.15 * Math.PI, 0.8 * Math.PI);
-                ctx.stroke();
-
-                // Mái tóc tím phủ trán và lọn tóc uốn
-                ctx.fillStyle = "#5b2999";
-                ctx.beginPath();
-                ctx.moveTo(w * 0.20, h * 0.44);
-                ctx.quadraticCurveTo(w * 0.25, h * 0.13, w * 0.63, h * 0.17);
-                ctx.quadraticCurveTo(w * 0.79, h * 0.23, w * 0.74, h * 0.52);
-                ctx.quadraticCurveTo(w * 0.66, h * 0.34, w * 0.54, h * 0.35);
-                ctx.quadraticCurveTo(w * 0.44, h * 0.26, w * 0.33, h * 0.44);
-                ctx.quadraticCurveTo(w * 0.27, h * 0.64, w * 0.25, h * 0.86);
-                ctx.lineTo(w * 0.16, h * 0.84);
-                ctx.quadraticCurveTo(w * 0.15, h * 0.60, w * 0.20, h * 0.44);
-                ctx.closePath();
-                ctx.fill();
-
-                // 2 vệt sáng xanh ngọc neon trên mái tóc
-                function drawCyanGlowStreak(x1, y1, cx, cy, x2, y2) {
-                    ctx.save();
-                    ctx.strokeStyle = "#2dd4bf";
-                    ctx.shadowColor = "#2dd4bf";
-                    ctx.shadowBlur = w * 0.085;
-                    ctx.lineWidth = Math.max(2, w * 0.03);
-                    ctx.lineCap = "round";
-                    ctx.beginPath();
-                    ctx.moveTo(x1, y1);
-                    ctx.quadraticCurveTo(cx, cy, x2, y2);
-                    ctx.stroke();
-
-                    ctx.fillStyle = "#ccfbf1";
-                    ctx.beginPath();
-                    ctx.arc(x2, y2, Math.max(1.8, w * 0.026), 0, Math.PI * 2);
-                    ctx.fill();
-                    ctx.restore();
-                }
-
-                drawCyanGlowStreak(w * 0.35, h * 0.21, w * 0.30, h * 0.33, w * 0.34, h * 0.41);
-                drawCyanGlowStreak(w * 0.24, h * 0.44, w * 0.20, h * 0.54, w * 0.23, h * 0.62);
-
-                // Vịt cao su vàng nhỏ bên cạnh
-                const dx = w * 0.77;
-                const dy = h * 0.62;
-                ctx.fillStyle = "#facc15";
-                ctx.beginPath();
-                ctx.ellipse(dx, dy + h * 0.04, w * 0.092, h * 0.062, -0.06, 0, Math.PI * 2);
-                ctx.fill();
-                ctx.beginPath();
-                ctx.arc(dx + w * 0.044, dy - h * 0.015, w * 0.052, 0, Math.PI * 2);
-                ctx.fill();
-
-                ctx.fillStyle = "#f97316";
-                ctx.beginPath();
-                ctx.ellipse(dx + w * 0.102, dy - h * 0.01, w * 0.03, h * 0.017, 0.08, 0, Math.PI * 2);
-                ctx.fill();
-
-                ctx.fillStyle = "#1e1b4b";
-                ctx.beginPath();
-                ctx.arc(dx + w * 0.058, dy - h * 0.024, Math.max(1.1, w * 0.013), 0, Math.PI * 2);
-                ctx.fill();
-
-                // Bàn tay đưa tới gần chú vịt
-                ctx.fillStyle = "#f5c4ae";
-                ctx.beginPath();
-                ctx.roundRect(w * 0.82, h * 0.33, w * 0.14, h * 0.22, w * 0.04);
-                ctx.fill();
-
-                ctx.restore();
-            }
-
-            function refreshAllAvatars() {
-                const nodes = document.querySelectorAll("canvas[data-samina-avt]");
-                for (let i = 0; i < nodes.length; i++) {
-                    paintSaminaAvatar(nodes[i]);
-                }
-            }
+            
+                    
+    
 
             /* =================================================================
                2. CHUYỂN CHẾ ĐỘ TỐI / SÁNG & MENU MOBILE
@@ -2406,7 +2215,7 @@
                         "</div>" +
                         "</div>" +
                         '<div class="chat-line">' +
-                        '<canvas data-samina-avt width="76" height="76" aria-label="Avatar Samina" class="avatar-circle-sm"></canvas>' +
+                        '<img src="./https://raw.githubusercontent.com/dkokai047-ops/samina-legal/1d01066164b871b4ed823390a8773f20df4d9a44/lvhd.png" alt="Avatar Samina" class="avatar-circle-sm" style="object-fit: cover;">' +
                         '<div class="chat-body">' +
                         '<div class="chat-author-row">' +
                         '<span class="chat-bot-name">Samina</span>' +
@@ -2452,7 +2261,7 @@
                     "</div>" +
                     "</div>" +
                     '<div class="chat-line">' +
-                    '<canvas data-samina-avt width="76" height="76" aria-label="Avatar Samina" class="avatar-circle-sm"></canvas>' +
+                    '<img src="./https://raw.githubusercontent.com/dkokai047-ops/samina-legal/1d01066164b871b4ed823390a8773f20df4d9a44/lvhd.png" alt="Avatar Samina" class="avatar-circle-sm" style="object-fit: cover;">' +
                     '<div class="chat-body">' +
                     '<div class="chat-author-row">' +
                     '<span class="chat-bot-name">Samina</span>' +
@@ -2461,7 +2270,7 @@
                     "</div>" +
                     '<div class="discord-embed-card">' +
                     '<div style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:0.9rem;margin-bottom:8px;">' +
-                    '<canvas data-samina-avt width="48" height="48" aria-label="Mini Avatar" style="width:22px;height:22px;border-radius:999px;border:1px solid #d8b4fe;"></canvas>' +
+                    '<img src="./https://raw.githubusercontent.com/dkokai047-ops/samina-legal/1d01066164b871b4ed823390a8773f20df4d9a44/lvhd.png" alt="Mini Avatar" style="width:22px;height:22px;border-radius:999px;border:1px solid #d8b4fe;object-fit:cover;">' +
                     "<span>" + esc(scene.pName) + " đang chiến đấu</span>" +
                     "</div>" +
                     '<div style="font-weight:700;font-size:0.9rem;">Trần Thanh Độ</div>' +
